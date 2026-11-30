@@ -22,6 +22,7 @@ class PlayersController < ApplicationController
     render inertia: "Player/Show", props: {
       chart_data: create_chart(@player),
       stats: create_stats(@player),
+      hand_stats: create_hand_stats(@player),
       player: serialize_player(@player),
       club: serialize_club(@club)
     }
@@ -33,6 +34,7 @@ class PlayersController < ApplicationController
     render inertia: "Player/Show", props: {
       chart_data: create_chart(@player),
       stats: create_stats(@player),
+      hand_stats: create_hand_stats(@player),
       player: serialize_player(@player),
       club: serialize_club(@club),
       read_only: true,
@@ -153,6 +155,18 @@ class PlayersController < ApplicationController
       stats["biggest_win"] = number_to_currency(biggest_win, :unit => player.club.currency)
       stats["biggest_loss"] = number_to_currency(biggest_loss, :unit => player.club.currency)
       return stats
+    end
+
+    # Lifetime playing stats over the games imported from PokerNow, or nil if none were.
+    def create_hand_stats(player)
+      sessions = player.player_sessions.select(&:hand_stats)
+      counts = PokerNow::HandStats.combine(sessions.map(&:hand_stats))
+      return unless counts
+
+      PokerNow::HandStats.summary(counts).merge(
+        games: sessions.size,
+        biggest_pot: number_to_currency(counts["biggest_pot"], unit: player.club.currency)
+      )
     end
 
 

@@ -22,7 +22,8 @@ class GamesController < ApplicationController
       club: serialize_club(@club),
       game: serialize_game(@game),
       player_sessions: serialize_and_transform_player_sessions(@player_sessions),
-      conservation_of_currency:  serialize_conservation_of_currency(@player_sessions)
+      conservation_of_currency:  serialize_conservation_of_currency(@player_sessions),
+      hand_stats: serialize_hand_stats(@player_sessions)
     }
   end
 
@@ -76,6 +77,7 @@ class GamesController < ApplicationController
       game: serialize_game(@game),
       player_sessions: serialize_and_transform_player_sessions(@player_sessions),
       conservation_of_currency:  serialize_conservation_of_currency(@player_sessions),
+      hand_stats: serialize_hand_stats(@player_sessions),
       read_only: true
     }
   end
@@ -126,6 +128,16 @@ class GamesController < ApplicationController
 
     def serialize_conservation_of_currency(player_sessions)
       player_sessions.sum(&:net_profit).to_f
+    end
+
+    # Playing stats of the sessions imported from a PokerNow log, most hands first.
+    def serialize_hand_stats(player_sessions)
+      player_sessions.select(&:hand_stats).sort_by { |s| -s.hand_stats["hands"].to_i }.map do |session|
+        PokerNow::HandStats.summary(session.hand_stats).merge(
+          player_name: session.player.name,
+          biggest_pot: number_to_currency(session.hand_stats["biggest_pot"], unit: @game.club.currency)
+        )
+      end
     end
 
 

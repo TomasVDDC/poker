@@ -71,3 +71,5 @@ gem "dockerfile-rails", ">= 1.7", group: :development
 gem "litestream", "~> 0.14.0"
 
 gem "aws-sdk-s3", "~> 1.196", require: false
+
+gem "csv", "~> 3.3"

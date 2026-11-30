@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_08_17_120000) do
+ActiveRecord::Schema[8.0].define(version: 2026_11_29_120000) do
   create_table "_litestream_lock", id: false, force: :cascade do |t|
     t.integer "id"
   end
@@ -26,6 +26,15 @@ ActiveRecord::Schema[8.0].define(version: 2026_08_17_120000) do
     t.string "share_token"
     t.string "currency", null: false
     t.index ["share_token"], name: "index_clubs_on_share_token", unique: true
+  end
+
+  create_table "game_logs", force: :cascade do |t|
+    t.integer "game_id", null: false
+    t.text "content", null: false
+    t.decimal "chips_per_unit", precision: 10, scale: 2, default: "1.0", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["game_id"], name: "index_game_logs_on_game_id", unique: true
   end
 
   create_table "games", force: :cascade do |t|
@@ -44,6 +53,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_08_17_120000) do
     t.integer "player_id", null: false
     t.decimal "amount_in", precision: 10, scale: 2
     t.decimal "amount_out", precision: 10, scale: 2
+    t.json "hand_stats"
     t.index ["game_id"], name: "index_player_sessions_on_game_id"
     t.index ["player_id"], name: "index_player_sessions_on_player_id"
   end
@@ -79,6 +89,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_08_17_120000) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "game_logs", "games"
   add_foreign_key "games", "clubs"
   add_foreign_key "player_sessions", "games"
   add_foreign_key "player_sessions", "players"

@@ -1,0 +1,35 @@
+entry,at,order
+-- ending hand #2 --,2026-11-29T20:00:33.000Z,179600248984000
+"""villain @ j-teXfU_4P"" collected 780 from pot",2026-11-29T20:00:32.000Z,179600248983000
+"Uncalled bet of 300 returned to ""villain @ j-teXfU_4P""",2026-11-29T20:00:31.000Z,179600248982000
+"""hud-test @ tsIuLJib3K"" folds",2026-11-29T20:00:30.000Z,179600248981000
+"""villain @ j-teXfU_4P"" bets 300",2026-11-29T20:00:29.000Z,179600248980000
+"""hud-test @ tsIuLJib3K"" checks",2026-11-29T20:00:28.000Z,179600248979000
+"Turn: 2♥, 6♦, J♠ [Q♣]",2026-11-29T20:00:27.000Z,179600248978000
+"""villain @ j-teXfU_4P"" calls 200",2026-11-29T20:00:26.000Z,179600248977000
+"""hud-test @ tsIuLJib3K"" bets 200",2026-11-29T20:00:25.000Z,179600248976000
+"Flop:  [2♥, 6♦, J♠]",2026-11-29T20:00:24.000Z,179600248975000
+"""villain @ j-teXfU_4P"" calls 180",2026-11-29T20:00:23.000Z,179600248974000
+"""Cy @ c3Xy-1"" folds",2026-11-29T20:00:22.000Z,179600248973000
+"""hud-test @ tsIuLJib3K"" raises to 180",2026-11-29T20:00:21.000Z,179600248972000
+"""villain @ j-teXfU_4P"" raises to 60",2026-11-29T20:00:20.000Z,179600248971000
+"""Cy @ c3Xy-1"" posts a big blind of 20",2026-11-29T20:00:19.000Z,179600248970000
+"""hud-test @ tsIuLJib3K"" posts a small blind of 10",2026-11-29T20:00:18.000Z,179600248969000
+"Player stacks: #1 ""hud-test @ tsIuLJib3K"" (1040) | #2 ""villain @ j-teXfU_4P"" (960) | #3 ""Cy @ c3Xy-1"" (1000)",2026-11-29T20:00:17.000Z,179600248968000
+"-- starting hand #2 (id: g9gng29m4jsw)  No Limit Texas Hold'em (dealer: ""villain @ j-teXfU_4P"") --",2026-11-29T20:00:16.000Z,179600248967000
+-- ending hand #1 --,2026-11-29T20:00:15.000Z,179600248966000
+"""hud-test @ tsIuLJib3K"" collected 80 from pot",2026-11-29T20:00:14.000Z,179600248965000
+"Uncalled bet of 20 returned to ""hud-test @ tsIuLJib3K""",2026-11-29T20:00:13.000Z,179600248964000
+"""villain @ j-teXfU_4P"" folds",2026-11-29T20:00:12.000Z,179600248963000
+"""hud-test @ tsIuLJib3K"" bets 20",2026-11-29T20:00:11.000Z,179600248962000
+"""villain @ j-teXfU_4P"" checks",2026-11-29T20:00:10.000Z,179600248961000
+"Flop:  [4♣, K♣, 10♦]",2026-11-29T20:00:09.000Z,179600248960000
+"""villain @ j-teXfU_4P"" calls 40",2026-11-29T20:00:08.000Z,179600248959000
+"""hud-test @ tsIuLJib3K"" raises to 40",2026-11-29T20:00:07.000Z,179600248958000
+"""villain @ j-teXfU_4P"" posts a big blind of 20",2026-11-29T20:00:06.000Z,179600248957000
+"""hud-test @ tsIuLJib3K"" posts a small blind of 10",2026-11-29T20:00:05.000Z,179600248956000
+"Your hand is 6♥, 9♠",2026-11-29T20:00:04.000Z,179600248955000
+"Player stacks: #1 ""hud-test @ tsIuLJib3K"" (1000) | #2 ""villain @ j-teXfU_4P"" (1000)",2026-11-29T20:00:03.000Z,179600248954000
+"-- starting hand #1 (id: rpe5tpdleaqp)  No Limit Texas Hold'em (dealer: ""hud-test @ tsIuLJib3K"") --",2026-11-29T20:00:02.000Z,179600248953000
+"The admin approved the player ""hud-test @ tsIuLJib3K"" participation with a stack of 1000.",2026-11-29T20:00:01.000Z,179600248952000
+"The player ""hud-test @ tsIuLJib3K"" requested a seat.",2026-11-29T20:00:00.000Z,179600248951000

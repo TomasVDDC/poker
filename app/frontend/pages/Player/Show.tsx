@@ -4,6 +4,9 @@ import { ClubType } from "../Club/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Chart } from "@/pages/Player/components/chart";
+import { HandStatsSummaryType } from "@/pages/Game/types";
+import { HAND_STAT_COLUMNS } from "@/pages/Game/components/HandStatsTable";
+import { StatHint } from "@/pages/Game/components/StatHint";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -22,6 +25,8 @@ interface ShowProps {
   flash: { notice?: string };
   read_only?: boolean;
   share_token?: string;
+  // Lifetime stats over the games imported from PokerNow; null if none were.
+  hand_stats: (HandStatsSummaryType & { games: number }) | null;
 }
 
 // const chart_data = [
@@ -38,6 +43,7 @@ export default function Show({
   club,
   chart_data,
   stats,
+  hand_stats,
   flash,
   read_only,
   share_token,
@@ -87,6 +93,34 @@ export default function Show({
               </div>
             </CardContent>
           </Card>
+
+          {hand_stats && (
+            <>
+              <h2 className="mt-8 mb-1 font-semibold text-lg text-muted-foreground">
+                Playing Style
+              </h2>
+              <p className="mb-3 text-sm text-muted-foreground">
+                {`Over ${hand_stats.hands} hands in ${hand_stats.games} game${hand_stats.games === 1 ? "" : "s"} imported from PokerNow. Hover or tap a stat for what it means.`}
+              </p>
+              <Card className="shadow-sm rounded-xl">
+                <CardContent className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  {HAND_STAT_COLUMNS.filter((c) => c.key !== "hands").map(
+                    (column) => (
+                      <div key={column.key}>
+                        <StatHint
+                          column={column}
+                          className="text-muted-foreground text-sm"
+                        />
+                        <p className="text-xl font-bold tabular-nums">
+                          {hand_stats[column.key]}
+                        </p>
+                      </div>
+                    ),
+                  )}
+                </CardContent>
+              </Card>
+            </>
+          )}
 
           <h2 className="mt-8 mb-3 font-semibold text-lg text-muted-foreground">
             Win/Loss History

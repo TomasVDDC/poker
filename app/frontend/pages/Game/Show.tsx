@@ -1,7 +1,8 @@
 import { Head, router } from "@inertiajs/react";
-import { GameType } from "./types";
+import { GameHandStatsType, GameType } from "./types";
 import { ClubType } from "@/pages/Club/types";
 import { PlayerSessionTable } from "./components/PlayerSessionTable";
+import { HandStatsTable } from "./components/HandStatsTable";
 import { PlayerSessionListItemType } from "../PlayerSession/types";
 import { Button } from "@/components/ui/button";
 
@@ -10,6 +11,7 @@ interface ShowProps {
   game: GameType;
   player_sessions: PlayerSessionListItemType[];
   conservation_of_currency: string;
+  hand_stats: GameHandStatsType[];
   read_only?: boolean;
   flash: { notice?: string };
 }
@@ -19,6 +21,7 @@ export default function Show({
   game,
   player_sessions,
   conservation_of_currency,
+  hand_stats,
   read_only,
   flash,
 }: ShowProps) {
@@ -47,16 +50,29 @@ export default function Show({
             <div className="flex flex-row items-center mb-3">
               <h1 className="font-bold text-2xl mr-auto"> Player Sessions</h1>
               {!read_only && (
-                <Button
-                  className="my-2 text-xs sm:text-base cursor-pointer"
-                  onClick={() =>
-                    router.visit(
-                      `/clubs/${club.id}/games/${game.id}/player_sessions/new`,
-                    )
-                  }
-                >
-                  New Player Session
-                </Button>
+                <div className="flex flex-wrap justify-end gap-2">
+                  <Button
+                    variant="secondary"
+                    className="my-2 text-xs sm:text-base cursor-pointer"
+                    onClick={() =>
+                      router.visit(
+                        `/clubs/${club.id}/games/${game.id}/pokernow_import/new`,
+                      )
+                    }
+                  >
+                    Import from PokerNow
+                  </Button>
+                  <Button
+                    className="my-2 text-xs sm:text-base cursor-pointer"
+                    onClick={() =>
+                      router.visit(
+                        `/clubs/${club.id}/games/${game.id}/player_sessions/new`,
+                      )
+                    }
+                  >
+                    New Player Session
+                  </Button>
+                </div>
               )}
             </div>
             <PlayerSessionTable
@@ -70,6 +86,16 @@ export default function Show({
               </div>
             )}
           </div>
+          {hand_stats?.length > 0 && (
+            <div className="my-6 sm:my-10">
+              <h1 className="font-bold text-2xl mb-1">Hand Stats</h1>
+              <p className="text-sm text-muted-foreground mb-3">
+                From the PokerNow hand history. Hover or tap a stat for what it
+                means.
+              </p>
+              <HandStatsTable stats={hand_stats} />
+            </div>
+          )}
           <Button
             className="rounded-sm  py-6 px-5 sm:text-base cursor-pointer"
             variant={"secondary"}

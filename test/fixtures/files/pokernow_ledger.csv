@@ -1,0 +1,5 @@
+player_nickname,player_id,session_start_at,session_end_at,buy_in,buy_out,stack,nit_escrow,net
+"hud-test",tsIuLJib3K,2026-11-29T20:00:00.000Z,,1000,,880,0,-120
+"villain",j-teXfU_4P,2026-11-29T20:00:00.000Z,2026-11-29T20:30:00.000Z,1000,1200,,0,200
+"Cy",c3Xy-1,2026-11-29T20:05:00.000Z,,1000,,970,0,-30
+"villain",j-teXfU_4P,2026-11-29T20:40:00.000Z,,500,,450,0,-50

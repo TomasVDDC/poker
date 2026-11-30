@@ -10,6 +10,7 @@ Rails.application.routes.draw do
     resources :players
     resources :games do
       resources :player_sessions
+      resource :pokernow_import, only: %i[new create]
     end
   end
 
