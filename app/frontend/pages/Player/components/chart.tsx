@@ -102,7 +102,19 @@ export function Chart({ data, players, currency }: { data: any; players: PlayerT
                 // below the lowest.
                 padding={{ top: LABEL_ROOM, bottom: LABEL_ROOM }}
               />
-              <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+              <ChartTooltip
+                cursor={false}
+                content={
+                  <ChartTooltipContent
+                    labelFormatter={(label, payload) => {
+                      const point = payload?.[0]?.payload;
+                      return point?.__rank === undefined
+                        ? label
+                        : `${label} · #${point.__rank} of ${point.__players} on the leaderboard`;
+                    }}
+                  />
+                }
+              />
               <ReferenceLine
                 y={0}
                 stroke="red"
@@ -129,15 +141,27 @@ export function Chart({ data, players, currency }: { data: any; players: PlayerT
                           ? data[index - 1][player.name]
                           : 0;
                       const delta = currentValue - previousValue;
+                      // Leaderboard position after this game, and whether it
+                      // moved. Games the player sat out have no winnings
+                      // change but can still move them on the leaderboard.
+                      const rank = data[index].__rank;
+                      const previousRank =
+                        index > 0 ? data[index - 1].__rank : undefined;
+                      const rankMoved = rank !== previousRank;
 
-                      if (currentValue === undefined || delta === 0) {
+                      if (currentValue === undefined || (delta === 0 && !rankMoved)) {
                         labels.skip(player_index, index);
                         return null;
                       }
 
                       // Gains sit above the point and losses below, stepping
                       // further out to clear earlier labels.
-                      const text = `${delta > 0 ? "+" : "-"}${currency}${Math.abs(delta).toFixed(2)}`;
+                      const position = rank === undefined ? "" : `#${rank}`;
+                      const text =
+                        delta === 0
+                          ? position
+                          : `${delta > 0 ? "+" : "-"}${currency}${Math.abs(delta).toFixed(2)}${position && ` · ${position}`}`;
+                      const up = delta === 0 ? rank < previousRank : delta > 0;
                       const placement = labels.place({
                         series: player_index,
                         index,
@@ -145,13 +169,19 @@ export function Chart({ data, players, currency }: { data: any; players: PlayerT
                         x: Number(x),
                         y: Number(y),
                         text,
-                        direction: delta > 0 ? "up" : "down",
+                        direction: up ? "up" : "down",
                       });
                       return (
                         placement && (
                           <ChartLabel
                             placement={placement}
-                            fill={delta > 0 ? "#16a34a" : "#dc2626"}
+                            fill={
+                              delta === 0
+                                ? "#6b7280"
+                                : delta > 0
+                                  ? "#16a34a"
+                                  : "#dc2626"
+                            }
                           >
                             {text}
                           </ChartLabel>

@@ -127,24 +127,31 @@ class PlayersController < ApplicationController
       ])
     end
 
+    # One point per club game from the player's first game on, including games
+    # they sat out (their winnings carry over, but others can pass them on the
+    # leaderboard then). Each point has the player's cumulative winnings under
+    # their name and their leaderboard position under "__rank": ranked by total
+    # winnings among the players who had played by that game, players level on
+    # winnings sharing a position.
     def create_chart(player)
       chart_data = []
-      winnings = 0
+      totals = {}
 
-      player.player_sessions.each do |player_session|
-        # logger.info "[PLAYER] game: #{player_session.game.date}"
-        # logger.info "[PLAYER] winnings: #{winnings}"
-        #
-        data_point = {}
-        data_point["date"] = player_session.game.date
+      player.club.games.includes(:player_sessions).order(:id).each do |game|
+        game.player_sessions.each do |player_session|
+          totals[player_session.player_id] = totals.fetch(player_session.player_id, 0) + player_session.net_profit
+        end
+        next unless totals.key?(player.id)
 
-        winnings += player_session.net_profit.to_f
-
-        data_point[player_session.player.name] = winnings
-        chart_data << data_point
-
+        own = totals[player.id]
+        chart_data << {
+          "date" => game.date,
+          player.name => own.to_f,
+          "__rank" => 1 + totals.values.count { |total| total > own },
+          "__players" => totals.size
+        }
       end
-      return chart_data
+      chart_data
     end
 
     def create_stats(player)
